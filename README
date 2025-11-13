@@ -1,0 +1,57 @@
+Nume : Năstase Vlad
+Grupa : 313 CC
+Durata temei : 18 ore (debugging intensiv)
+
+Acest program realizeaza un browser cu taburi si pagini.
+Fiecare pagina contine un id propriu, un url de maxim 50 de caractere
+si o descriere cu dimensiune variabila(alocata dinamic).
+Fiecare tab contine un id propriu si 3 pointeri:
+    unul la pagina curenta din tab
+    iar ceilalti 2 la paginile precedente si respectiv urmatoare care au fost
+deschise deja in tabul respectiv.
+Browserul are un pointer spre tabul curent si lista dublu inlantuita
+circulara de taburi cu santinela.
+Voi trece acum prin fiecare functie pe care am facut-o
+pentru ca browserul sa functioneze normal:
+1) functia <initTabs> face initializarea browserului punand tabul 0 in acesta 
+(tab curent), dar si <pagina 0> care exista in orice
+tab nou facut cu informatii predefinite
+2) functia <NEW_TAB> introduce un tab nou in browser cu un <id++> unde <id> la
+inceput este 1 deci pentru prima apelare a acestei functii tabul va avea id-ul
+1, urmatoarea 2 si tot asa. Mereu taburile vor fi crescatoare chiar daca se vor
+mai inchide din ele. *NUMEROTAREA NU SE RESETEAZA*
+3) functia <CLOSE> inchide tabul curent si browserul se muta pe tabul din
+stanga. De asemenea, se va elibera memoria stivelor tabului care se inchide.
+Daca cumva tabul pe care doresc sa-l inchid este <tabul 0>, atunci afisez un
+mesaj de eroare *403 Forbidden*.
+4) functia <NEXT> muta tabul curent la tabul urmator adica browserul va deschide
+tabul urmator dupa tabul pe care te afli, devenind tabul curent.
+5) functia <PREV> la fel ca la *NEXT* doar ca invers adica ma mut in spate
+6) functia <OPEN> imi deschide tabul precizat prin <index> (se schimba tab-ul
+curent). Daca tabul respectiv nu exista atunci imi afiseaza
+eroarea *403 Forbidden*.
+7) functia <PAGE> imi deschide pagina <index> in tab-ul curent, mutand pagina
+pe care acesta o avea inainte in stiva <backward> si elibereaza complet
+stiva <forward>. Daca pagina <index> nu exista, atunci afisez un mesaj
+de eroare *403 Forbidden*.
+8) functia <BACKWARD> face trecerea de la pagina curenta pe care o introducem
+in stiva <forward>, la ultima pagina adaugata in stiva <backward>. Pagina la
+care trecem este eliminata din stiva <backward>. Daca stiva <backward> este
+goala atunci afisez un mesaj de eroare *403 Forbidden*.
+9) functia <FORWARD> face trecerea de la pagina curenta care e introdusa in
+stiva <backward>, la ultima pagina adaugata in stiva <forward>. Pagina la
+care trecem e eliminata din stiva <forward>. Daca stiva <forward> este gaola
+atunci afisez un mesaj de eroare *403 Forbidden*.
+10) functia <PRINT_HISTORY> afiseaza istoricul paginilor tabului <index>
+(afiseaza URL-urile). Prima data afiseaza ce contine stiva <forward>
+(daca contine ceva) in ordine inversa (din fund-ul stivei pana in varf),
+apoi pagina curenta a tabului si apoi cele din stiva <backward> in ordine
+normala (de la varf la fund). Daca tabul <index> nu exista atunci se afiseaza
+mesajul de eroare *403 Forbidden*.
+11) functia <PRINT> afiseaza <id> taburilor pornind de la tabul curent spre
+dreapta. 
+12) functia <free_all> elibereaza toata memoria alocata din browser inainte de
+inchiderea fisierelor (paginile,stivele,taburile si browserul).
+13) functia <main> apelez functia de initializare alaturi de diferite variabile
+locale. Citim paginile si le alocam la fel si instructiunile pe care le execut
+1 cate 1. La final apelez functia <free_all> si inchid fisierele.
